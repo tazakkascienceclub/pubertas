@@ -10,13 +10,22 @@ Situs ini statis (HTML, CSS, JavaScript), tanpa proses build. Untuk GitHub Pages
 
 Untuk mencoba di komputer sendiri, jalankan `python3 -m http.server` di folder ini, lalu buka `http://localhost:8000`.
 
-## Catatan
+## Testimoni (Supabase)
 
-Halaman **Testimoni** memakai penyimpanan data dan unggah video milik artifact Claude. Di luar artifact (misalnya GitHub Pages) halaman itu hanya menampilkan pesan bahwa testimoni belum bisa dimuat. Halaman lain berfungsi normal.
+Halaman Testimoni memakai Supabase (tabel + Storage), tanpa login: pengunjung otomatis masuk sebagai pengguna anonim.
+
+1. Buat proyek di supabase.com.
+2. Authentication -> Sign In / Providers -> aktifkan **Allow anonymous sign-ins**.
+3. SQL Editor -> tempel isi `supabase-setup.sql` -> Run.
+4. Project Settings -> API: salin **Project URL** dan **anon/publishable key** ke `supabase-config.js`.
+5. Commit dan push. Selama `supabase-config.js` masih kosong, halaman Testimoni hanya menampilkan pesan "belum bisa dimuat".
+
+Kunci anon memang publik; keamanan diatur oleh aturan RLS di `supabase-setup.sql`. Jangan pernah memasukkan service_role key. Untuk moderasi, hapus baris di Table Editor Supabase.
 
 ## Struktur
 
 - `index.html`, `style.css`, `app.js`: kerangka dan tampilan
 - `tx-id.js`, `tx-en.js`, `tx-ar.js`: teks artikel per bahasa
 - `article.js`, `charts.js`, `i18n.js`, `testi.js`: render artikel, grafik, teks antarmuka, testimoni
+- `supabase-config.js`, `supabase-setup.sql`: konfigurasi dan skema Supabase
 - `img/`: logo dan Gambar 1
