@@ -16,11 +16,11 @@ Halaman Testimoni memakai Supabase (tabel + Storage), tanpa login: pengunjung ot
 
 1. Buat proyek di supabase.com.
 2. Authentication -> Sign In / Providers -> aktifkan **Allow anonymous sign-ins**.
-3. SQL Editor -> tempel isi `supabase-setup.sql` -> Run.
+3. SQL Editor -> tempel isi `supabase-setup.sql` -> Run (sudah termasuk izin `grant` untuk Data API).
 4. Project Settings -> API: salin **Project URL** dan **anon/publishable key** ke `supabase-config.js`.
 5. Commit dan push. Selama `supabase-config.js` masih kosong, halaman Testimoni hanya menampilkan pesan "belum bisa dimuat".
 
-Kunci anon memang publik; keamanan diatur oleh aturan RLS di `supabase-setup.sql`. Jangan pernah memasukkan service_role key. Untuk moderasi, hapus baris di Table Editor Supabase.
+Kunci anon memang publik; keamanan diatur oleh aturan RLS di `supabase-setup.sql`. Jangan pernah memasukkan service_role key. Jika muncul "permission denied for table testimoni", jalankan ulang bagian `grant` di `supabase-setup.sql`. Untuk moderasi, hapus baris di Table Editor Supabase.
 
 ## Struktur
 

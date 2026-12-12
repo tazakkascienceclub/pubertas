@@ -34,6 +34,11 @@ create policy "testimoni ubah sendiri" on public.testimoni
 create policy "testimoni hapus sendiri" on public.testimoni
   for delete to authenticated using (auth.uid() = user_id);
 
+-- Izin Data API (wajib di proyek Supabase baru; tanpa ini muncul "permission denied for table testimoni").
+grant usage on schema public to anon, authenticated;
+grant select on public.testimoni to anon, authenticated;
+grant insert, update, delete on public.testimoni to authenticated;
+
 -- 2) Bucket video (publik untuk dibaca, maks 25 MB, hanya video).
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('testimoni-video', 'testimoni-video', true, 26214400, array['video/*'])
