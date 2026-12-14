@@ -142,5 +142,5 @@ table{border-collapse:collapse;width:100%;font:.85rem/1.45 var(--ui)}th,td{paddi
 .e-drop{animation:eDrop 1.3s cubic-bezier(.3,1.4,.5,1) both;transform-origin:50% 0}@keyframes eDrop{0%{opacity:0;transform:translateY(-70%) rotate(calc(var(--sx,1)*10deg))}35%{opacity:1}55%{transform:translateY(2%) rotate(calc(var(--sx,1)*-5deg))}75%{transform:rotate(calc(var(--sx,1)*3deg))}100%{opacity:1;transform:none}}
 @media(max-width:760px){.tm-stage{height:min(150vw,700px)}.p-wrap{inset-inline-end:50%;transform:translateX(50%);height:70%}:root[dir=rtl] .p-wrap{transform:translateX(-50%)}
 .tm-info{inset-inline-start:16px;top:18px;transform:none;width:calc(100% - 32px)}.tm-last{font-size:64px;text-shadow:0 2px 16px rgba(0,0,0,.8)}.tm-first{font-size:1rem;margin-top:.6rem;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-.tm-card{margin:12px 0 0;width:100%}.tm-card dl div{grid-template-columns:1fr;gap:0}.tm-thumbs{gap:7px}.tm-thumbs button{width:46px;height:46px}}
+.tm-count{top:auto;bottom:14px}.tm-card{margin:12px 0 0;width:100%}.tm-card dl div{grid-template-columns:1fr;gap:0}.tm-thumbs{gap:7px}.tm-thumbs button{width:46px;height:46px}}
 @media(prefers-reduced-motion:reduce){.p-anim{animation:none!important}}
