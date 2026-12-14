@@ -120,7 +120,7 @@ table{border-collapse:collapse;width:100%;font:.85rem/1.45 var(--ui)}th,td{paddi
 .tm-card{--ac:#e3b46f;position:relative;z-index:4;margin:-118px 0 0;margin-inline-start:clamp(14px,3%,34px);width:min(420px,calc(100% - 28px));padding:18px 20px;border-radius:18px;background:rgba(26,8,12,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);color:#fbeee0;box-shadow:0 0 30px color-mix(in srgb,var(--ac) 25%,transparent)}
 .tm-card-h{display:flex;align-items:center;gap:10px;margin-bottom:.6rem}.tm-card-h .dot{width:10px;height:10px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac);flex:none}
 .tm-card dl{margin:0;display:grid;grid-template-columns:1fr;gap:8px;font-size:.88rem}.tm-card dl div{display:grid;grid-template-columns:130px 1fr;gap:8px}
-.tm-card dt{color:#d9b9a4;font-weight:400;margin:0}.tm-card dd{margin:0}
+.tm-card dt{color:#d9b9a4;font-weight:400;margin:0}.tm-card dd{margin:0;overflow-wrap:anywhere}.tm-card a{color:var(--ac)}
 .tm-ctrl{margin-top:16px;display:grid;gap:14px}
 .tm-bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .tm-bar i{display:block;height:5px;border-radius:5px;background:color-mix(in srgb,var(--ink) 16%,transparent);overflow:hidden}

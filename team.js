@@ -2,12 +2,12 @@
    Video MP4 transparan (separuh atas warna, separuh bawah masker) digabung dengan WebGL. */
 (function () {
   var MEMBERS = [
-    { key: 'faiz', first: 'Faiz Hannan', last: 'Athaillah', ac: '#e3b46f', anim: 'e-rise', role: 'des', from: ["Bogor", "Bogor", "بوغور"], hobby: ["Editing, menggambar", "Editing, drawing", "المونتاج، الرسم"] },
-    { key: 'falih', first: 'Ahmad Falih', last: 'Abdillah', ac: '#ec7a87', anim: 'e-flip', role: 'pre', from: ["Indramayu", "Indramayu", "إندرامايو"], hobby: ["Membaca novel, jalan-jalan", "Reading novels, traveling", "قراءة الروايات، السفر"] },
-    { key: 'fatih', first: 'Fatih Absyar', last: 'Al-Mukhlisin', ac: '#f3d9a4', anim: 'e-slide', role: 'pre', from: ["Bali", "Bali", "بالي"], hobby: ["Sinematografi, membaca novel, bela diri", "Cinematography, reading novels, martial arts", "التصوير السينمائي، قراءة الروايات، الفنون القتالية"] },
-    { key: 'alvin', first: 'Alvin Cahaya', last: 'Al Ghifari', ac: '#f09a6b', anim: 'e-wipe', role: 'des', from: ["Bekasi", "Bekasi", "بيكاسي"], hobby: ["Berenang, healing", "Swimming, healing", "السباحة، الاستجمام"] },
-    { key: 'dzaky', first: 'Muhammad Dzaky Rafif', last: 'Ramadhan', ac: '#d98fd0', anim: 'e-blink', role: 'des', from: ["Pekalongan", "Pekalongan", "بيكالونغان"], hobby: ["Bermain sepak bola", "Playing football", "لعب كرة القدم"] },
-    { key: 'rasfan', first: 'Muhammad Rasfan Asyiro', last: 'Gunawan', ac: '#8fd0b8', anim: 'e-drop', role: 'pre', from: ["Tegal", "Tegal", "تيغال"], hobby: ["Healing", "Healing", "الاستجمام"] }
+    { key: 'faiz', first: 'Faiz Hannan', last: 'Athaillah', ac: '#e3b46f', anim: 'e-rise', role: 'des', from: ["Bogor", "Bogor", "بوغور"], hobby: ["Editing, menggambar", "Editing, drawing", "المونتاج، الرسم"], email: 'faizhannanathaillah@gmail.com' },
+    { key: 'falih', first: 'Ahmad Falih', last: 'Abdillah', ac: '#ec7a87', anim: 'e-flip', role: 'pre', from: ["Indramayu", "Indramayu", "إندرامايو"], hobby: ["Membaca novel, jalan-jalan", "Reading novels, traveling", "قراءة الروايات، السفر"], email: 'falihbdillah@gmail.com' },
+    { key: 'fatih', first: 'Fatih Absyar', last: 'Al-Mukhlisin', ac: '#f3d9a4', anim: 'e-slide', role: 'pre', from: ["Bali", "Bali", "بالي"], hobby: ["Sinematografi, membaca novel, bela diri", "Cinematography, reading novels, martial arts", "التصوير السينمائي، قراءة الروايات، الفنون القتالية"], email: 'fatih.absyar12@gmail.com' },
+    { key: 'alvin', first: 'Alvin Cahaya', last: 'Al Ghifari', ac: '#f09a6b', anim: 'e-wipe', role: 'des', from: ["Bekasi", "Bekasi", "بيكاسي"], hobby: ["Berenang, healing", "Swimming, healing", "السباحة، الاستجمام"], email: 'jaya.user@gmail.com' },
+    { key: 'dzaky', first: 'Muhammad Dzaky Rafif', last: 'Ramadhan', ac: '#d98fd0', anim: 'e-blink', role: 'des', from: ["Pekalongan", "Pekalongan", "بيكالونغان"], hobby: ["Bermain sepak bola", "Playing football", "لعب كرة القدم"], email: 'Rafif83@gmail.com' },
+    { key: 'rasfan', first: 'Muhammad Rasfan Asyiro', last: 'Gunawan', ac: '#8fd0b8', anim: 'e-drop', role: 'pre', from: ["Tegal", "Tegal", "تيغال"], hobby: ["Healing", "Healing", "الاستجمام"], email: 'rasfan.asyiro@gmail.com' }
   ];
   var FALLBACK = 9000;   // ms per anggota bila durasi video belum terbaca
   var S = null;
@@ -152,7 +152,7 @@
       root.querySelector('#tmCount').textContent = (i + 1) + ' / ' + N;
       card.style.setProperty('--ac', m.ac);
       card.innerHTML = '<div class="tm-card-h"><span class="dot"></span><b dir="ltr">' + esc(m.first + ' ' + m.last) + '</b></div>' +
-        '<dl>' + row(u('tm_role'), u('tm_' + m.role)) + row(u('tm_from'), m.from[L]) + row(u('tm_hobby'), m.hobby[L]) + row(u('i_inst'), '<bdi>' + esc(inst) + '</bdi>', true) + '</dl>';
+        '<dl>' + row(u('tm_role'), u('tm_' + m.role)) + row(u('tm_from'), m.from[L]) + row(u('tm_hobby'), m.hobby[L]) + row(u('tm_email'), '<a dir="ltr" href="mailto:' + esc(m.email) + '">' + esc(m.email) + '</a>', true) + row(u('i_inst'), '<bdi>' + esc(inst) + '</bdi>', true) + '</dl>';
       root.querySelectorAll('.tm-thumbs button').forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
       fitName(root.querySelector('#tmLast'));
     }
