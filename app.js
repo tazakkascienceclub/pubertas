@@ -33,7 +33,7 @@ home:()=>`<section class="hero"><div class="wrap two"><div><p class="eyebrow">${
 article:()=>{const T=TX[lang],a=renderArticle(T,u);
   return `<div class="progress"><i></i></div><div class="wrap art-layout"><nav class="toc" aria-label="${u("toc")}"><details ${innerWidth>880?"open":""}><summary>${u("toc")}</summary>${a.toc.map(([id,t])=>`<button data-go="sec-${id}">${t}</button>`).join("")}</details></nav>
   <article><h1>${T.title}</h1><p class="by" dir="ltr">${AUTHORS.join(" · ")}</p><p class="by">${INST} · 2026</p><p class="note">${u("orig")} ${u("trans")}</p>${a.html}</article></div>`},
-team:()=>`<div class="wrap">${head(u("nav_team"),u("team_sub"))}<div class="grid three">${AUTHORS.map((n,i)=>`<div class="card person reveal"><span class="avatar g${i}" aria-hidden="true">${n.split(/[ -]/).filter(x=>x!=="Muhammad").slice(0,2).map(x=>x[0]).join("")}</span><h3 dir="ltr">${n}</h3><p>${u("author")}</p></div>`).join("")}</div>
+team:()=>`<div class="wrap">${head(u("nav_team"),u("team_sub"))}${Team.html(u)}
   <div class="card reveal info"><h2>${u("info")}</h2><dl><dt>${u("i_title")}</dt><dd>${TX[lang].title}</dd><dt>${u("i_inst")}</dt><dd><bdi>${INST}</bdi></dd><dt>${u("i_year")}</dt><dd>2026</dd><dt>${u("i_loc")}</dt><dd>${u("loc")}</dd><dt>${u("keywords")}</dt><dd class="chips">${TX[lang].keywords.map(k=>`<span>${k}</span>`).join("")}</dd></dl></div></div>`,
 inst:()=>`<div class="wrap">${head(u("nav_inst"),u("inst_sub"))}<div class="crest reveal"><img src="img/logo.jpg" alt="${u("logo")}" width="180" height="180"><h2><bdi>${INST}</bdi></h2></div><div class="grid two-c">
   ${card(u("f_inst"),`<p><bdi>${INST}</bdi> · 2026</p>`)}${card(u("f_hist"),`<p class="empty">${u("empty")}</p>`)}${card(u("f_site"),`<p>${u("loc")}.</p><p class="note">${u("f_siteN")}</p>`)}${card(u("f_cls"),`<p>${u("f_cls2")}</p>`)}${card(u("f_resp"),`<p>${u("f_resp2")}</p>`)}${card(u("f_eth"),`<p>${u("f_eth2")}</p>`)}</div></div>`,
@@ -71,8 +71,9 @@ function render(keep){
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
   theme.setAttribute("aria-label",u("theme"));burger.setAttribute("aria-label",u("menu"));skip.textContent=u("skip");
   document.getElementById("foot").textContent=INST+" · 2026";
-  main.innerHTML=views[p]();main.className="";void main.offsetWidth;main.className="enter";
+  Team.stop();main.innerHTML=views[p]();main.className="";void main.offsetWidth;main.className="enter";
   scrollTo({top:keep?y:0,behavior:"instant"});
+  if(p==="team")Team.mount(main,u,INST);
   if(p==="testi")Testi.init(u);
   if(p==="dash"){calc();r1.oninput=r2.oninput=calc}
   animate();spy();

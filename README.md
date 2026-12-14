@@ -29,3 +29,4 @@ Kunci anon memang publik; keamanan diatur oleh aturan RLS di `supabase-setup.sql
 - `article.js`, `charts.js`, `i18n.js`, `testi.js`: render artikel, grafik, teks antarmuka, testimoni
 - `supabase-config.js`, `supabase-setup.sql`: konfigurasi dan skema Supabase
 - `img/`: logo dan Gambar 1
+- `team.js`, `video/`: halaman Tim Peneliti bergaya panggung "starting line-up" (pola aquaplant.scientaz.id). Tiap anggota punya `video/<nama>.mp4` (H.264, 720x2560: separuh atas warna, separuh bawah masker latar), `-poster.webp`, dan `-thumb.webp`. Urutan dan nama ada di `MEMBERS` dalam `team.js`.
